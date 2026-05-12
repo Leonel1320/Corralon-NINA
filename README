@@ -1,0 +1,308 @@
+# Sistema de Gestión — Diseño Inicial de Interfaz
+
+# Objetivo de la primera versión
+
+La primera versión del sistema tendrá:
+
+1. Pantalla de configuración inicial de la empresa.
+2. Dashboard principal.
+3. Sidebar de navegación.
+4. Base preparada para agregar módulos.
+5. Persistencia temporal usando JSON.
+
+---
+
+# Flujo general de la aplicación
+
+```text
+Primera ejecución
+        ↓
+Configuración de empresa
+        ↓
+Guardar datos en JSON
+        ↓
+Dashboard principal
+```
+
+---
+
+# Tecnología elegida
+
+## Interfaz
+
+* Python
+* PySide6
+
+## Persistencia temporal
+
+* JSON
+
+## Base de datos futura
+
+* PostgreSQL
+
+---
+
+# Diseño visual
+
+## Estilo
+
+* Minimalista moderno
+* Dark mode
+* Sidebar lateral
+* Panel central dinámico
+
+---
+
+# Pantalla 1 — Configuración Inicial
+
+## Objetivo
+
+Permitir cargar los datos de la empresa.
+
+## Campos
+
+```text
+- Logo
+- Nombre empresa
+- Dirección
+- Teléfono
+- Email
+- CUIT
+- Moneda
+- Página web
+- Redes sociales
+```
+
+---
+
+# Diseño visual
+
+```text
+┌──────────────────────────────────┐
+│      Configuración Inicial       │
+├──────────────────────────────────┤
+│ Logo empresa                     │
+│ [Seleccionar imagen]             │
+│                                  │
+│ Nombre empresa                   │
+│ [____________________]           │
+│                                  │
+│ Dirección                        │
+│ [____________________]           │
+│                                  │
+│ Teléfono                         │
+│ [____________________]           │
+│                                  │
+│ Email                            │
+│ [____________________]           │
+│                                  │
+│ CUIT                             │
+│ [____________________]           │
+│                                  │
+│ Moneda                           │
+│ [ARS ▼ ]                         │
+│                                  │
+│ [ Guardar configuración ]        │
+└──────────────────────────────────┘
+```
+
+---
+
+# JSON inicial
+
+## Archivo
+
+```text
+config_empresa.json
+```
+
+## Estructura
+
+```json
+{
+  "empresa": {
+    "nombre": "",
+    "direccion": "",
+    "telefono": "",
+    "email": "",
+    "cuit": "",
+    "logo": "",
+    "moneda": "ARS",
+    "web": "",
+    "instagram": ""
+  }
+}
+```
+
+---
+
+# Dashboard principal
+
+## Estructura
+
+```text
+┌───────────────┬──────────────────────┐
+│ Sidebar       │ Contenido dinámico   │
+│               │                      │
+│ Inicio        │ Estadísticas         │
+│ Productos     │ Ventas del día       │
+│ Ventas        │ Stock bajo           │
+│ Clientes      │ Caja                 │
+│ Caja          │                      │
+│ Reportes      │                      │
+└───────────────┴──────────────────────┘
+```
+
+---
+
+# Sidebar inicial
+
+```text
+- Inicio
+- Productos
+- Ventas
+- Clientes
+- Proveedores
+- Caja
+- Reportes
+- Configuración
+```
+
+---
+
+# Arquitectura de carpetas
+
+```text
+sistema_gestion/
+│
+├── app/
+│   ├── ui/
+│   │   ├── config_empresa/
+│   │   ├── dashboard/
+│   │   ├── productos/
+│   │   └── components/
+│   │
+│   ├── services/
+│   │
+│   ├── repositories/
+│   │
+│   ├── models/
+│   │
+│   └── utils/
+│
+├── assets/
+│   └── logos/
+│
+├── data/
+│   └── config_empresa.json
+│
+├── backups/
+│
+├── main.py
+│
+└── requirements.txt
+```
+
+---
+
+# Componentes reutilizables
+
+## Objetivo
+
+Evitar repetir código visual.
+
+## Componentes iniciales
+
+```text
+- Sidebar
+- Header
+- PrimaryButton
+- CustomInput
+- TableWidget
+- CardEstadistica
+```
+
+---
+
+# Módulo Productos
+
+## Primera versión
+
+```text
+┌─────────────────────────┐
+│ Buscar producto         │
+├─────────────────────────┤
+│ Tabla de productos      │
+│                         │
+│                         │
+├─────────────────────────┤
+│ Nuevo | Editar | Eliminar
+└─────────────────────────┘
+```
+
+## Datos mínimos del producto
+
+```text
+- Nombre
+- Categoría
+- Código de barras
+- Precio compra
+- Precio venta
+- Stock
+- Stock mínimo
+```
+
+---
+
+# Objetivo técnico inicial
+
+## Primera meta funcional
+
+Tener:
+
+1. Ventana principal.
+2. Configuración de empresa.
+3. Dashboard.
+4. Navegación lateral.
+5. Persistencia JSON.
+6. Módulo productos básico.
+
+---
+
+# Orden recomendado de desarrollo
+
+## ETAPA 1
+
+* Configuración empresa
+* Guardado JSON
+* Dashboard
+
+## ETAPA 2
+
+* CRUD productos
+* Tabla productos
+* Persistencia productos JSON
+
+## ETAPA 3
+
+* Ventas
+* Caja
+* Clientes
+
+## ETAPA 4
+
+* Reportes
+* Estadísticas
+* PostgreSQL
+
+---
+
+# Ventajas de este enfoque
+
+* Desarrollo rápido.
+* Escalable.
+* Fácil migración a PostgreSQL.
+* Interfaz profesional.
+* Arquitectura limpia.
+* Preparado para generar EXE.
