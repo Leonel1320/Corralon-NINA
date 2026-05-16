@@ -86,3 +86,73 @@ class ProductoService:
         ProductoService.guardar_productos(
             productos
         )
+
+    @staticmethod
+    def generar_id():
+
+        productos = ProductoService.obtener_productos()
+
+        if not productos:
+
+            return "PROD-001"
+
+        ultimo = productos[-1]["codigo"]
+
+        numero = int(
+            ultimo.split("-")[1]
+        )
+
+        nuevo_numero = numero + 1
+
+        return f"PROD-{nuevo_numero:03d}"
+        
+    def descontar_stock(
+        codigo,
+        cantidad
+    ):
+
+        productos = (
+            ProductoService.obtener_productos()
+        )
+
+        for producto in productos:
+
+            if producto["codigo"] == codigo:
+
+                stock_actual = int(
+                    producto["stock"]
+                )
+
+                producto["stock"] = str(
+                    stock_actual - cantidad
+                )
+
+        ProductoService.guardar_productos(
+            productos
+        )
+
+    @staticmethod
+    def devolver_stock(
+        codigo,
+        cantidad
+    ):
+
+        productos = (
+            ProductoService.obtener_productos()
+        )
+
+        for producto in productos:
+
+            if producto["codigo"] == codigo:
+
+                stock_actual = int(
+                    producto["stock"]
+                )
+
+                producto["stock"] = str(
+                    stock_actual + cantidad
+                )
+
+        ProductoService.guardar_productos(
+            productos
+        )

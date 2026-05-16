@@ -1,3 +1,5 @@
+import qtawesome as qta
+
 from PySide6.QtWidgets import (
     QWidget,
     QHBoxLayout,
@@ -5,11 +7,25 @@ from PySide6.QtWidgets import (
     QLabel,
     QPushButton,
     QFrame,
-    QStackedWidget
+    QStackedWidget,
+    QSizePolicy
 )
 
-from app.services.config_services import ConfigService
-from app.ui.products.productos_page import ProductosPage
+from app.services.config_services import (
+    ConfigService
+)
+
+from app.ui.products.productos_page import (
+    ProductosPage
+)
+
+from app.ui.clientes.clientes_page import (
+    ClientesPage
+)
+
+from app.ui.ventas.ventas_page import (
+    VentasPage
+)
 
 
 class DashboardWindow(QWidget):
@@ -17,266 +33,576 @@ class DashboardWindow(QWidget):
     def __init__(self):
         super().__init__()
 
-        # Cargar configuración
-        self.config = ConfigService.cargar_configuracion()
+        self.config = (
+            ConfigService.cargar_configuracion()
+        )
 
-        self.setWindowTitle("Sistema de Gestión")
-        self.resize(1400, 800)
+        self.setWindowTitle(
+            "Corralón NINA"
+        )
+
+        self.resize(1600, 900)
 
         self.init_ui()
 
     def init_ui(self):
 
-        # =========================
+        # =====================================================
         # LAYOUT PRINCIPAL
-        # =========================
+        # =====================================================
 
         main_layout = QHBoxLayout()
 
-        # =========================
+        main_layout.setContentsMargins(
+            0,
+            0,
+            0,
+            0
+        )
+
+        main_layout.setSpacing(0)
+
+        # =====================================================
         # SIDEBAR
-        # =========================
+        # =====================================================
 
         sidebar = QFrame()
-        sidebar.setFixedWidth(250)
-        sidebar.setObjectName("sidebar")
+
+        sidebar.setObjectName(
+            "sidebar"
+        )
+
+        sidebar.setFixedWidth(260)
 
         sidebar_layout = QVBoxLayout()
 
-        # Nombre empresa
-        nombre_empresa = "Sistema"
+        sidebar_layout.setContentsMargins(
+            20,
+            20,
+            20,
+            20
+        )
+
+        sidebar_layout.setSpacing(10)
+
+        # =====================================================
+        # LOGO
+        # =====================================================
+
+        nombre_empresa = "Corralón"
 
         if self.config:
-            nombre_empresa = self.config["empresa"]["nombre"]
 
-        logo = QLabel(nombre_empresa)
-        logo.setObjectName("logo")
+            nombre_empresa = (
+                self.config["empresa"]["nombre"]
+            )
 
-        # Botones
-        btn_inicio = QPushButton("Inicio")
-        btn_productos = QPushButton("Productos")
-        btn_ventas = QPushButton("Ventas")
-        btn_clientes = QPushButton("Clientes")
-        btn_caja = QPushButton("Caja")
-        btn_reportes = QPushButton("Reportes")
-        btn_config = QPushButton("Configuración")
+        logo = QLabel(
+            nombre_empresa
+        )
 
-        # =========================
+        logo.setObjectName(
+            "logo"
+        )
+
+        # =====================================================
+        # BOTONES MENU
+        # =====================================================
+
+        btn_inicio = QPushButton(
+            " Dashboard"
+        )
+
+        btn_inicio.setIcon(
+
+            qta.icon(
+                "fa5s.home",
+                color="white"
+            )
+        )
+
+        btn_productos = QPushButton(
+            " Productos"
+        )
+
+        btn_productos.setIcon(
+
+            qta.icon(
+                "fa5s.box",
+                color="white"
+            )
+        )
+
+        btn_clientes = QPushButton(
+            " Clientes"
+        )
+
+        btn_clientes.setIcon(
+
+            qta.icon(
+                "fa5s.users",
+                color="white"
+            )
+        )
+
+        btn_ventas = QPushButton(
+            " Cotizaciones"
+        )
+
+        btn_ventas.setIcon(
+
+            qta.icon(
+                "fa5s.file-invoice-dollar",
+                color="white"
+            )
+        )
+
+        btn_caja = QPushButton(
+            " Caja"
+        )
+
+        btn_caja.setIcon(
+
+            qta.icon(
+                "fa5s.cash-register",
+                color="white"
+            )
+        )
+
+        btn_reportes = QPushButton(
+            " Reportes"
+        )
+
+        btn_reportes.setIcon(
+
+            qta.icon(
+                "fa5s.chart-line",
+                color="white"
+            )
+        )
+
+        btn_config = QPushButton(
+            " Configuración"
+        )
+
+        btn_config.setIcon(
+
+            qta.icon(
+                "fa5s.cog",
+                color="white"
+            )
+        )
+
+        # =====================================================
         # CONEXIONES
-        # =========================
+        # =====================================================
 
         btn_inicio.clicked.connect(
-            lambda: self.stack.setCurrentIndex(0)
+            lambda:
+            self.stack.setCurrentIndex(0)
         )
 
         btn_productos.clicked.connect(
-            lambda: self.stack.setCurrentIndex(1)
+            lambda:
+            self.stack.setCurrentIndex(1)
         )
 
-        # =========================
-        # SIDEBAR LAYOUT
-        # =========================
+        btn_clientes.clicked.connect(
+            lambda:
+            self.stack.setCurrentIndex(2)
+        )
 
-        sidebar_layout.addWidget(logo)
+        btn_ventas.clicked.connect(
+            lambda:
+            self.stack.setCurrentIndex(3)
+        )
+
+        # =====================================================
+        # SIDEBAR LAYOUT
+        # =====================================================
+
+        sidebar_layout.addWidget(
+            logo
+        )
+
         sidebar_layout.addSpacing(30)
 
-        sidebar_layout.addWidget(btn_inicio)
-        sidebar_layout.addWidget(btn_productos)
-        sidebar_layout.addWidget(btn_ventas)
-        sidebar_layout.addWidget(btn_clientes)
-        sidebar_layout.addWidget(btn_caja)
-        sidebar_layout.addWidget(btn_reportes)
-        sidebar_layout.addWidget(btn_config)
+        sidebar_layout.addWidget(
+            btn_inicio
+        )
+
+        sidebar_layout.addWidget(
+            btn_productos
+        )
+
+        sidebar_layout.addWidget(
+            btn_clientes
+        )
+
+        sidebar_layout.addWidget(
+            btn_ventas
+        )
+
+        sidebar_layout.addWidget(
+            btn_caja
+        )
+
+        sidebar_layout.addWidget(
+            btn_reportes
+        )
+
+        sidebar_layout.addWidget(
+            btn_config
+        )
 
         sidebar_layout.addStretch()
 
-        sidebar.setLayout(sidebar_layout)
+        # =====================================================
+        # USUARIO
+        # =====================================================
 
-        # =========================
+        user_card = QFrame()
+
+        user_card.setObjectName(
+            "card"
+        )
+
+        user_layout = QVBoxLayout()
+
+        user_name = QLabel(
+            "Administrador"
+        )
+
+        user_name.setStyleSheet(
+            "font-weight: bold;"
+        )
+
+        user_role = QLabel(
+            "Sistema"
+        )
+
+        user_role.setStyleSheet(
+            "color: #94a3b8;"
+        )
+
+        user_layout.addWidget(
+            user_name
+        )
+
+        user_layout.addWidget(
+            user_role
+        )
+
+        user_card.setLayout(
+            user_layout
+        )
+
+        sidebar_layout.addWidget(
+            user_card
+        )
+
+        sidebar.setLayout(
+            sidebar_layout
+        )
+
+        # =====================================================
         # CONTENIDO
-        # =========================
+        # =====================================================
 
         content = QFrame()
-        content.setObjectName("content")
 
         content_layout = QVBoxLayout()
 
+        content_layout.setContentsMargins(
+            30,
+            30,
+            30,
+            30
+        )
+
+        # =====================================================
         # STACK
+        # =====================================================
+
         self.stack = QStackedWidget()
 
-        # =========================
-        # PAGINA INICIO
-        # =========================
+        # =====================================================
+        # DASHBOARD
+        # =====================================================
 
-        inicio_page = QWidget()
+        dashboard_page = QWidget()
 
-        inicio_layout = QVBoxLayout()
+        dashboard_layout = QVBoxLayout()
 
-        titulo = QLabel("Dashboard")
-        titulo.setObjectName("titulo")
+        dashboard_layout.setSpacing(20)
+
+        # TITULO
+        titulo = QLabel(
+            "Dashboard"
+        )
+
+        titulo.setObjectName(
+            "titulo"
+        )
 
         subtitulo = QLabel(
             "Bienvenido al sistema de gestión"
         )
 
-        subtitulo.setObjectName("subtitulo")
+        subtitulo.setObjectName(
+            "subtitulo"
+        )
 
-        # Cards
+        # =====================================================
+        # CARDS
+        # =====================================================
+
         cards_layout = QHBoxLayout()
+
+        cards_layout.setSpacing(20)
 
         card1 = self.crear_card(
             "Ventas del día",
-            "$0"
+            "$250.000",
+            "fa5s.chart-line"
         )
 
         card2 = self.crear_card(
             "Productos",
-            "0"
+            "124",
+            "fa5s.box"
         )
 
         card3 = self.crear_card(
             "Clientes",
-            "0"
+            "48",
+            "fa5s.users"
         )
 
-        cards_layout.addWidget(card1)
-        cards_layout.addWidget(card2)
-        cards_layout.addWidget(card3)
+        cards_layout.addWidget(
+            card1
+        )
 
-        inicio_layout.addWidget(titulo)
-        inicio_layout.addWidget(subtitulo)
+        cards_layout.addWidget(
+            card2
+        )
 
-        inicio_layout.addSpacing(20)
+        cards_layout.addWidget(
+            card3
+        )
 
-        inicio_layout.addLayout(cards_layout)
+        # =====================================================
+        # ACTIVIDAD
+        # =====================================================
 
-        inicio_layout.addStretch()
+        actividad = QFrame()
 
-        inicio_page.setLayout(inicio_layout)
+        actividad.setObjectName(
+            "card"
+        )
 
-        # =========================
-        # PAGINA PRODUCTOS
-        # =========================
+        actividad_layout = QVBoxLayout()
+
+        actividad_titulo = QLabel(
+            "Actividad reciente"
+        )
+
+        actividad_titulo.setStyleSheet(
+            """
+            font-size: 18px;
+            font-weight: bold;
+            """
+        )
+
+        actividad_layout.addWidget(
+            actividad_titulo
+        )
+
+        actividad_layout.addSpacing(10)
+
+        actividad_layout.addWidget(
+            QLabel(
+                "• Venta V-001 confirmada"
+            )
+        )
+
+        actividad_layout.addWidget(
+            QLabel(
+                "• Nuevo cliente agregado"
+            )
+        )
+
+        actividad_layout.addWidget(
+            QLabel(
+                "• Producto actualizado"
+            )
+        )
+
+        actividad_layout.addStretch()
+
+        actividad.setLayout(
+            actividad_layout
+        )
+
+        # =====================================================
+        # AGREGAR
+        # =====================================================
+
+        dashboard_layout.addWidget(
+            titulo
+        )
+
+        dashboard_layout.addWidget(
+            subtitulo
+        )
+
+        dashboard_layout.addSpacing(10)
+
+        dashboard_layout.addLayout(
+            cards_layout
+        )
+
+        dashboard_layout.addWidget(
+            actividad
+        )
+
+        dashboard_layout.addStretch()
+
+        dashboard_page.setLayout(
+            dashboard_layout
+        )
+
+        # =====================================================
+        # PAGINAS
+        # =====================================================
 
         productos_page = ProductosPage()
 
-        # =========================
-        # AGREGAR PAGINAS
-        # =========================
+        clientes_page = ClientesPage()
 
-        self.stack.addWidget(inicio_page)
-        self.stack.addWidget(productos_page)
+        ventas_page = VentasPage()
 
-        # =========================
-        # AGREGAR STACK
-        # =========================
+        # =====================================================
+        # STACK
+        # =====================================================
 
-        content_layout.addWidget(self.stack)
+        self.stack.addWidget(
+            dashboard_page
+        )
 
-        content.setLayout(content_layout)
+        self.stack.addWidget(
+            productos_page
+        )
 
-        # =========================
-        # AGREGAR AL LAYOUT
-        # =========================
+        self.stack.addWidget(
+            clientes_page
+        )
 
-        main_layout.addWidget(sidebar)
-        main_layout.addWidget(content)
+        self.stack.addWidget(
+            ventas_page
+        )
 
-        self.setLayout(main_layout)
+        content_layout.addWidget(
+            self.stack
+        )
 
-        # =========================
-        # ESTILOS
-        # =========================
+        content.setLayout(
+            content_layout
+        )
 
-        self.setStyleSheet("""
+        # =====================================================
+        # MAIN
+        # =====================================================
 
-            QWidget {
-                background-color: #121212;
-                color: white;
-                font-family: Segoe UI;
-                font-size: 14px;
-            }
+        main_layout.addWidget(
+            sidebar
+        )
 
-            #sidebar {
-                background-color: #1a1a1a;
-                border-right: 1px solid #2d2d2d;
-                padding: 20px;
-            }
+        main_layout.addWidget(
+            content
+        )
 
-            #logo {
-                font-size: 22px;
-                font-weight: bold;
-            }
+        self.setLayout(
+            main_layout
+        )
 
-            QPushButton {
-                background-color: transparent;
-                border: none;
-                text-align: left;
-                padding: 12px;
-                border-radius: 8px;
-                font-size: 14px;
-                color: white;
-            }
+    # =====================================================
+    # CARD
+    # =====================================================
 
-            QPushButton:hover {
-                background-color: #2d2d2d;
-            }
-
-            #content {
-                padding: 30px;
-            }
-
-            #titulo {
-                font-size: 28px;
-                font-weight: bold;
-            }
-
-            #subtitulo {
-                color: #aaaaaa;
-                font-size: 14px;
-            }
-
-            #card {
-                background-color: #1e1e1e;
-                border-radius: 15px;
-                padding: 20px;
-            }
-
-            #card_titulo {
-                font-size: 14px;
-                color: #aaaaaa;
-            }
-
-            #card_valor {
-                font-size: 26px;
-                font-weight: bold;
-            }
-
-        """)
-
-    def crear_card(self, titulo, valor):
+    def crear_card(
+        self,
+        titulo,
+        valor,
+        icono
+    ):
 
         card = QFrame()
-        card.setObjectName("card")
 
-        card.setFixedHeight(150)
+        card.setObjectName(
+            "card"
+        )
+
+        card.setMinimumHeight(
+            170
+        )
 
         layout = QVBoxLayout()
 
-        label_titulo = QLabel(titulo)
-        label_titulo.setObjectName("card_titulo")
+        layout.setSpacing(15)
 
-        label_valor = QLabel(valor)
-        label_valor.setObjectName("card_valor")
+        # TOP
+        top_layout = QHBoxLayout()
 
-        layout.addWidget(label_titulo)
+        label_titulo = QLabel(
+            titulo
+        )
 
-        layout.addSpacing(10)
+        label_titulo.setObjectName(
+            "card_titulo"
+        )
 
-        layout.addWidget(label_valor)
+        icon = QLabel()
+
+        icon.setPixmap(
+
+            qta.icon(
+                icono,
+                color="#3b82f6"
+            ).pixmap(24, 24)
+        )
+
+        top_layout.addWidget(
+            label_titulo
+        )
+
+        top_layout.addStretch()
+
+        top_layout.addWidget(
+            icon
+        )
+
+        # VALOR
+        label_valor = QLabel(
+            valor
+        )
+
+        label_valor.setObjectName(
+            "card_valor"
+        )
+
+        layout.addLayout(
+            top_layout
+        )
+
+        layout.addWidget(
+            label_valor
+        )
 
         layout.addStretch()
 
-        card.setLayout(layout)
+        card.setLayout(
+            layout
+        )
 
         return card

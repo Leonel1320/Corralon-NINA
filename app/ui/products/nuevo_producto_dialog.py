@@ -47,10 +47,26 @@ class NuevoProductoDialog(QDialog):
         # CODIGO
         # =========================
 
-        self.input_codigo = QLineEdit()
+        self.label_codigo = QLabel()
 
-        self.input_codigo.setPlaceholderText(
-            "Código"
+        self.label_codigo.setObjectName(
+            "codigoProducto"
+        )
+
+        if self.producto:
+
+            self.codigo_producto = (
+                self.producto["codigo"]
+            )
+
+        else:
+
+            self.codigo_producto = (
+                ProductoService.generar_id()
+            )
+
+        self.label_codigo.setText(
+            f"ID: {self.codigo_producto}"
         )
 
         # =========================
@@ -148,7 +164,7 @@ class NuevoProductoDialog(QDialog):
 
         layout.addWidget(titulo)
 
-        layout.addWidget(self.input_codigo)
+        layout.addWidget(self.label_codigo)
 
         layout.addWidget(self.input_nombre)
 
@@ -170,55 +186,10 @@ class NuevoProductoDialog(QDialog):
         # ESTILOS
         # =========================
 
-        self.setStyleSheet("""
-
-            QDialog {
-                background-color: #121212;
-                color: white;
-            }
-
-            #titulo {
-                font-size: 28px;
-                font-weight: bold;
-                margin-bottom: 20px;
-            }
-
-            QLineEdit, QComboBox {
-                background-color: #1e1e1e;
-                border: 1px solid #2d2d2d;
-                border-radius: 10px;
-                padding: 12px;
-                color: white;
-                font-size: 14px;
-            }
-
-            QLineEdit:focus {
-                border: 1px solid #3a86ff;
-            }
-
-            QComboBox::drop-down {
-                border: none;
-            }
-
-            QPushButton {
-                background-color: #3a86ff;
-                border: none;
-                border-radius: 10px;
-                padding: 14px;
-                font-weight: bold;
-            }
-
-            QPushButton:hover {
-                background-color: #5390ff;
-            }
-
-        """)
-
+        
     def cargar_datos(self):
 
-        self.input_codigo.setText(
-            self.producto["codigo"]
-        )
+        
 
         self.input_nombre.setText(
             self.producto["nombre"]
@@ -242,7 +213,7 @@ class NuevoProductoDialog(QDialog):
 
     def guardar_producto(self):
 
-        codigo = self.input_codigo.text().strip()
+        codigo = self.codigo_producto
 
         nombre = self.input_nombre.text().strip()
 
